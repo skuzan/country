@@ -1,0 +1,318 @@
+/* ========== RENK PALETİ ========== */
+:root {
+    --primary: #4F46E5;
+    --primary-dark: #4338CA;
+    --primary-light: #818CF8;
+    --secondary: #64748B;
+    --background: #F1F5F9;
+    --card-bg: #FFFFFF;
+    --text-dark: #1E293B;
+    --text-light: #64748B;
+    --border: #E2E8F0;
+    --success: #10B981;
+    --danger: #EF4444;
+    --shadow: rgba(15, 23, 42, 0.08);
+    --shadow-hover: rgba(15, 23, 42, 0.15);
+}
+
+/* ========== GENEL STİLLER ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ========== ÜST MENÜ ========== */
+.navbar {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 6px var(--shadow);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+/* ========== ARAMA KUTUSU ========== */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 4px 12px var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.search-box .form-control {
+    border: none;
+    padding: 0.9rem 1rem 0.9rem 3rem;
+    font-size: 1rem;
+    border-radius: 12px;
+    background: transparent;
+}
+
+.search-box .form-control:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.btn-clear {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-clear:hover {
+    background: var(--background);
+    color: var(--danger);
+}
+
+/* ========== BÖLGE FİLTRESİ ========== */
+.form-select {
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px var(--shadow);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    outline: none;
+    box-shadow: 0 4px 12px var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* ========== İSTATİSTİK KARTI ========== */
+.stats-card {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+/* ========== ÜLKE KARTLARI ========== */
+.country-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.country-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px var(--shadow-hover);
+}
+
+.country-flag {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--primary);
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.country-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+}
+
+.official-name {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1.2rem;
+    font-style: italic;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 24px auto 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem;
+    background: var(--background);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.info-row:hover {
+    background: var(--primary-light);
+    color: white;
+}
+
+.info-row i {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.info-row:hover i {
+    color: white;
+}
+
+.info-row .label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.info-row:hover .label {
+    color: white;
+}
+
+.info-row .value {
+    color: var(--text-light);
+    text-align: right;
+}
+
+.info-row:hover .value {
+    color: white;
+}
+
+/* ========== YÜKLENİYOR ========== */
+.loading-container {
+    text-align: center;
+    padding: 3rem;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========== HATA MESAJI ========== */
+.alert {
+    border: none;
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+    color: var(--danger);
+}
+
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+/* ========== ALT BİLGİ ========== */
+.footer {
+    background: var(--text-dark);
+    color: var(--text-light);
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+/* ========== ANİMASYONLAR ========== */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== RESPONSIVE TASARIM ========== */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .country-flag {
+        height: 150px;
+    }
+    
+    .country-name {
+        font-size: 1.2rem;
+    }
+    
+    .card-content {
+        padding: 1rem;
+    }
+    
+    .info-row {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .country-flag {
+        height: 120px;
+    }
+    
+    .stats-card {
+        font-size: 0.95rem;
+        padding: 1rem;
+    }
+}

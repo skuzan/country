@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dünya Ülkeleri Rehberi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Üst Menü -->
+    <nav class="navbar navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-globe-americas me-2"></i>
+                Dünya Ülkeleri Rehberi
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Arama ve Filtreleme Bölümü -->
+        <div class="row mb-4">
+            <!-- Arama Kutusu -->
+            <div class="col-lg-12 mb-3">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" 
+                           class="form-control" 
+                           id="searchInput" 
+                           placeholder="Ülke ara..."
+                           autocomplete="off">
+                    <button class="btn-clear" type="button" id="clearSearch">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- İstatistik Kartı -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="stats-card">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    <span id="sayacValue">Ülkeler yükleniyor...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yükleniyor Göstergesi -->
+        <div id="loading" class="loading-container" style="display: none;">
+            <div class="spinner"></div>
+            <p>Ülkeler yükleniyor...</p>
+        </div>
+
+        <!-- Hata Mesajı -->
+        <div id="error" style="display: none;"></div>
+
+        <!-- Ülke Kartları -->
+        <div id="countryDiv" class="row"></div>
+
+    </div>
+
+    <!-- Alt Bilgi -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Dünya Ülkeleri Rehberi | REST Countries API</p>
+        </div>
+    </footer>
+
+    <!-- Ülke Kartı Template (Gizli) -->
+    <!-- Ülke Kartı Template (Gizli) -->
+    <template id="countryCardTemplate">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="country-card">
+                <img class="country-flag" alt="Ülke Bayrağı" loading="lazy">
+                <div class="card-content">
+                    <h3 class="country-name"></h3>
+                    <p class="official-name"></p>
+                    
+                    <div class="info-list">
+                        <div class="info-row">
+                            <i class="fas fa-city"></i>
+                            <span class="label">Başkent:</span>
+                            <span class="value capital"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-map"></i>
+                            <span class="label">Bölge:</span>
+                            <span class="value region"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-users"></i>
+                            <span class="label">Nüfus:</span>
+                            <span class="value population"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <span class="label">Yüzölçümü:</span>
+                            <span class="value area"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-language"></i>
+                            <span class="label">Dil:</span>
+                            <span class="value language"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-coins"></i>
+                            <span class="label">Para:</span>
+                            <span class="value currency"></span>
+                        </div>
+                        <!-- YENİ BİLGİLER -->
+                        <div class="info-row">
+                            <i class="fas fa-clock"></i>
+                            <span class="label">Saat Dilimi:</span>
+                            <span class="value timezone"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-phone"></i>
+                            <span class="label">Telefon Kodu:</span>
+                            <span class="value phone"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-globe"></i>
+                            <span class="label">Domain (TLD):</span>
+                            <span class="value tld"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-car-side"></i>
+                            <span class="label">Trafik Yönü:</span>
+                            <span class="value driving"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-flag"></i>
+                            <span class="label">Bağımsız:</span>
+                            <span class="value independent"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-passport"></i>
+                            <span class="label">Komşu Ülkeler:</span>
+                            <span class="value borders"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span class="label">Koordinatlar:</span>
+                            <span class="value coordinates"></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-calendar-week"></i>
+                            <span class="label">Hafta Başı:</span>
+                            <span class="value weekstart"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
